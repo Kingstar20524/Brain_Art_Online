@@ -2,6 +2,8 @@
 A Flask website with tic-tac-toe, chess, Sudoku, hangman, Connect Four and a leaderboard.
 Each game supports 1 player and 2 players (pass and play).
 
+For details on the project architecture, see [ARCHITECTURE.md](./ARCHITECTURE.md).
+
 ## Run
     pip install -r requirements.txt
     python app.py
@@ -11,19 +13,6 @@ Start at the intro screen, choose CPU or friend, then pick a game. The leaderboa
 
 ## Test
     python -m unittest
-
-## Files
-| File | What it does |
-|---|---|
-| app.py | Web routes, game sessions, SQLite leaderboard |
-| games/tictactoe.py | Minimax with alpha-beta pruning |
-| games/connect4.py | Connect Four rules, negamax with alpha-beta pruning |
-| games/chess_ai.py | Negamax with alpha-beta and capture search |
-| games/material.py | Captured pieces and material score |
-| games/sudoku.py | Backtracking generator and solver |
-| games/hangman.py | Word list and rules |
-| words.txt | Hangman words and hints (word,hint) |
-| templates/, static/ | Pages and styling |
 
 ## Libraries
 Flask (web server) and python-chess (chess rules only; the AI is our own code).
