@@ -1,0 +1,29 @@
+{# ==========================================================
+   SHARED PIECE : the "New game" box (Tic-tac-toe, Chess, Sudoku)
+   ========================================================== #}
+{% macro new_game(g, colours=false) %}
+    <form method="post" class="panel">
+
+        <label>
+            Level
+            <select name="level">
+                <option value="easy">Easy</option>
+                <option value="hard" {% if g.level == "hard" %}selected{% endif %}>Hard</option>
+            </select>
+        </label>
+
+        {# Only chess lets you choose a colour #}
+        {% if colours %}
+            <label>
+                Play as
+                <select name="colour">
+                    {% for c in ("white", "black", "random") %}
+                        <option value="{{ c }}" {% if g.choice == c %}selected{% endif %}>{{ c|title }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        {% endif %}
+
+        <button name="new" value="1" class="primary">New game</button>
+    </form>
+{% endmacro %}

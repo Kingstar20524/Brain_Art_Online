@@ -1,0 +1,40 @@
+{# ==========================================================
+   TIC-TAC-TOE PAGE
+   ========================================================== #}
+{% extends "base.html" %}
+{% from "macros.html" import new_game %}
+
+{% block page %}page-tictactoe{% endblock %}
+{% block size %}wide{% endblock %}
+
+{% block body %}
+    <div class="play">
+
+        <!-- Game area -->
+        <section class="stage">
+            <h2>Tic-tac-toe</h2>
+            <p class="status">{{ status }}</p>
+
+            <!-- 3 x 3 board -->
+            <form method="post" class="ttt">
+                {% for c in g.board %}
+                    <button name="cell" value="{{ loop.index0 }}" class="{{ c|lower }}"
+                            aria-label="cell {{ loop.index }}">{{ {"X":"✕","O":"○"," ":""}[c] }}</button>
+                {% endfor %}
+            </form>
+
+            <!-- Makes the computer play its turn -->
+            {% if thinking %}
+                <form method="post" data-auto="800">
+                    <input type="hidden" name="cpu" value="1">
+                </form>
+            {% endif %}
+        </section>
+
+        <!-- Controls -->
+        <aside class="side">
+            {{ new_game(g) }}
+        </aside>
+
+    </div>
+{% endblock %}

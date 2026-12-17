@@ -1,0 +1,805 @@
+/* ==============================================================
+   ALL PAGES : basic look, header, buttons, boxes
+   ============================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui,sans-serif;
+    background: #111827;
+    color: #f3f4f6;
+    text-align: center;
+}
+
+header {
+    background: #1f2937;
+    padding: 12px;
+}
+
+h1 {
+    margin: 0 0 8px;
+    color: #f3f4f6;
+}
+
+h1 a {
+    color: inherit;
+}
+
+a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+main {
+    max-width: 560px;
+    margin: auto;
+    padding: 16px;
+}
+
+main.wide {
+    max-width: 900px;
+}
+
+button,
+input,
+select {
+    font: inherit;
+    padding: 8px 12px;
+    margin: 3px;
+    border-radius: 8px;
+    border: 1px solid #4b5563;
+    background: #374151;
+    color: #fff;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+.big {
+    font-size: 1.15rem;
+    padding: 14px 26px;
+}
+
+.panel {
+    background: #1f2937;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 14px 0;
+}
+
+.status {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.note {
+    color: #9ca3af;
+    min-height: 1.2em;
+}
+
+/* ==============================================================
+   TIC-TAC-TOE PAGE : board
+   ============================================================== */
+
+.ttt {
+    display: grid;
+    grid-template-columns: repeat(3,100px);
+    gap: 8px;
+    justify-content: center;
+}
+
+.ttt button {
+    height: 100px;
+    margin: 0;
+    font-size: 3.4rem;
+}
+
+.ttt .x {
+    color: #f87171;
+}
+
+.ttt .o {
+    color: #60a5fa;
+}
+
+/* ==============================================================
+   CONNECT FOUR PAGE : board
+   ============================================================== */
+
+.c4 {
+    display: grid;
+    grid-template-columns: repeat(7,minmax(0,64px));
+    gap: 6px;
+    justify-content: center;
+}
+
+.c4 button {
+    aspect-ratio: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: min(8vw,2.6rem);
+    line-height: 1;
+}
+
+.c4 .x {
+    color: #f87171;
+}
+
+.c4 .o {
+    color: #60a5fa;
+}
+
+/* the four winning squares */
+.c4 .win {
+    box-shadow: inset 0 0 0 99px rgba(250,204,21,.35);
+}
+
+/* ==============================================================
+   CHESS PAGE : board and captured pieces
+   ============================================================== */
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8,1fr);
+    width: min(100%,480px);
+    margin: auto;
+    border: 4px solid #4b5563;
+}
+
+.board button {
+    aspect-ratio: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-size: min(9vw,44px);
+    line-height: 1;
+    position: relative;
+}
+
+.board .light {
+    background: #f0d9b5;
+}
+
+.board .dark {
+    background: #b58863;
+}
+
+.board .white {
+    color: #fff;
+    text-shadow: 0 0 2px #000,0 0 2px #000,0 0 3px #000;
+}
+
+.board .black {
+    color: #111;
+}
+
+.board .last {
+    box-shadow: inset 0 0 0 99px rgba(250,204,21,.35);
+}
+
+.board .selected {
+    box-shadow: inset 0 0 0 4px #2563eb;
+}
+
+.board .target::after {
+    content: "";
+    position: absolute;
+    inset: 38%;
+    border-radius: 50%;
+    background: rgba(22,101,52,.75);
+}
+
+.tray {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: min(100%,480px);
+    margin: 6px auto;
+    text-align: left;
+    min-height: 38px;
+}
+
+.taken {
+    font-size: 1.5rem;
+    line-height: 1;
+    background: #9ca3af;
+    border-radius: 6px;
+    padding: 2px 6px;
+    letter-spacing: -3px;
+}
+
+.taken:empty {
+    display: none;
+}
+
+.taken.white {
+    color: #fff;
+    text-shadow: 0 0 2px #000,0 0 2px #000;
+}
+
+.taken.black {
+    color: #111;
+}
+
+.lead {
+    color: #4ade80;
+    font-weight: 700;
+}
+
+/* ==============================================================
+   SUDOKU PAGE : grid
+   ============================================================== */
+
+.sudoku {
+    display: grid;
+    grid-template-columns: repeat(9,1fr);
+    width: min(100%,432px);
+    margin: auto;
+    background: #fff;
+    border: 3px solid #000;
+}
+
+.sudoku button {
+    aspect-ratio: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: #fff;
+    color: #2563eb;
+    border: 1px solid #cbd5e1;
+    font-size: 1.3rem;
+}
+
+.sudoku .given {
+    color: #000;
+    font-weight: 700;
+}
+
+.sudoku .selected {
+    background: #fde68a;
+}
+
+.sudoku .thick-r {
+    border-right: 3px solid #000;
+}
+
+.sudoku .thick-b {
+    border-bottom: 3px solid #000;
+}
+
+/* ==============================================================
+   HANGMAN PAGE : word, letters, hint and drawing
+   ============================================================== */
+
+.word span {
+    display: inline-block;
+    width: 28px;
+    height: 40px;
+    margin: 3px;
+    border-bottom: 3px solid #fff;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+}
+
+.letters button {
+    width: 42px;
+    padding: 8px 0;
+    text-transform: uppercase;
+}
+
+.hint {
+    font-size: 1.1rem;
+    color: #f3f4f6;
+    text-transform: capitalize;
+}
+
+.gallows {
+    stroke: #fbbf24;
+    stroke-width: 5;
+    fill: none;
+    stroke-linecap: round;
+}
+
+/* ==============================================================
+   TABLES AND LEADERBOARD TABS
+   ============================================================== */
+
+table {
+    margin: auto;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+td,
+th {
+    border-bottom: 1px solid #374151;
+    padding: 8px;
+}
+
+.tabs a {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 8px;
+}
+
+.tabs a.on {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* ==============================================================
+   INTRO SCREEN : heading and feature boxes
+   ============================================================== */
+
+.headline {
+    font-size: 2rem;
+    margin-bottom: 4px;
+}
+
+.lead-text {
+    color: #9ca3af;
+}
+
+.promises {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    text-align: left;
+}
+
+.promises li {
+    background: #1f2937;
+    border-left: 4px solid #fbbf24;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.promises b {
+    display: block;
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+}
+
+/* ==============================================================
+   ALL GAME PAGES : layout (board on left, controls on right)
+   ============================================================== */
+
+.play {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 250px;
+    gap: 18px;
+    align-items: start;
+}
+
+.stage h2 {
+    margin-top: 0;
+}
+
+.side .panel {
+    margin: 0 0 12px;
+}
+
+.side label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.side select,
+.side input:not([type=hidden]),
+.side button {
+    width: 100%;
+    margin: 4px 0;
+}
+
+@media (max-width:700px) {
+    .promises {
+        grid-template-columns: 1fr;
+    }
+
+    .board-panel {
+        min-height: 0;
+    }
+}
+
+body {
+    min-height: 100vh;
+    background: #111827 fixed;
+}
+
+header {
+    background: rgba(17,24,39,.85);
+}
+
+/* ==============================================================
+   HOME SCREEN : game buttons
+   ============================================================== */
+
+main.home-page {
+    max-width: 1300px;
+    padding: 16px 24px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+    gap: 18px;
+}
+
+.cards a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 250px;
+    border-radius: 18px;
+    color: #fff;
+    font-size: 1.45rem;
+    font-weight: 700;
+    border: 1px solid #6b7280;
+    transition: transform .15s;
+}
+
+.cards a:hover,
+.cards a:focus {
+    transform: scale(1.04);
+    border-color: #fbbf24;
+}
+
+.cards span {
+    font-size: 4.2rem;
+    color: #f3f4f6;
+    line-height: 1.3;
+}
+
+/* ==============================================================
+   ALL GAME PAGES : controls and sudoku keypad
+   ============================================================== */
+
+.side {
+    margin-top: 15vh;
+}
+
+@media (max-width:780px) {
+    .play,
+    .home {
+        grid-template-columns: 1fr;
+    }
+
+    .side {
+        margin-top: 0;
+    }
+
+    .cards a {
+        min-height: 150px;
+    }
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 8px;
+}
+
+.side .keypad button {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 12px 0;
+}
+
+.helpers {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.helpers button,
+.side .keypad .helpers button {
+    font-size: 1rem;
+    font-weight: 400;
+    padding: 8px 0;
+}
+
+/* ==============================================================
+   BACKGROUND PICTURE OF EACH PAGE (files are in static/bg/)
+   ============================================================== */
+
+body.page-intro {
+    background: url("bg/intro_BG.png") center/cover fixed,linear-gradient(160deg,#312e81,#111827 70%) fixed;
+}
+
+body.page-home {
+    background: url("bg/Home_BG.png") center/cover fixed,linear-gradient(160deg,#1e3a8a,#111827 70%) fixed;
+}
+
+body.page-tictactoe {
+    background: url("bg/Tic_tac_toe_BG.png") center/cover fixed,linear-gradient(160deg,#4c1d2f,#111827 70%) fixed;
+}
+
+body.page-chess {
+    background: url("bg/chess_BG.png") center/cover fixed,linear-gradient(160deg,#4a2f1b,#111827 70%) fixed;
+}
+
+body.page-sudoku {
+    background: url("bg/Sudoku_BG.png") center/cover fixed,linear-gradient(160deg,#064e3b,#111827 70%) fixed;
+}
+
+body.page-hangman {
+    background: url("bg/Hangman_BG.png") center/cover fixed,linear-gradient(160deg,#5b3a06,#111827 70%) fixed;
+}
+
+body.page-connect4 {
+    background: url("bg/Connect4_BG.png") center/cover fixed,linear-gradient(160deg,#1e3a5f,#111827 70%) fixed;
+}
+
+/* ==============================================================
+   HOME SCREEN : game button colours
+   ============================================================== */
+
+.card-tictactoe {
+    background: rgba(17,24,39,.25);
+}
+
+.card-chess {
+    background: rgba(17,24,39,.25);
+}
+
+.card-sudoku {
+    background: rgba(17,24,39,.25);
+}
+
+.card-hangman {
+    background: rgba(17,24,39,.25);
+}
+
+.card-connect4 {
+    background: rgba(17,24,39,.25);
+}
+
+/* ==============================================================
+   BLUE AND GREEN BUTTONS
+   ============================================================== */
+
+.primary {
+    border-color: #eb4d25;
+    background: var(--play-cpu-img) center/var(--play-cpu-size),linear-gradient(135deg,#3b82f6,#1d4ed8);
+}
+
+.friend {
+    border-color: #059669;
+    background: var(--play-friend-img) center/var(--play-friend-size),linear-gradient(135deg,#10b981,#047857);
+}
+
+.side .primary {
+    background: linear-gradient(135deg,#3b82f6,#1d4ed8);
+}
+
+/* ==============================================================
+   SEE-THROUGH BOXES AND TEXT SHADOW
+   ============================================================== */
+
+h2,
+.status,
+.note,
+.cards a {
+    text-shadow: 0 1px 3px #000,0 0 8px #000;
+}
+
+.panel,
+.promises li,
+.stage {
+    background: rgba(17,24,39,.72);
+}
+
+.stage {
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.page-intro main {
+    background: rgba(17,24,39,.55);
+    border-radius: 16px;
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+/* ==============================================================
+   HOME SCREEN : leaderboard box
+   ============================================================== */
+
+.home {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,590px));
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.board-panel {
+    margin: 0;
+    min-height: 518px;
+    border: 1px solid #9ca3af;
+    border-radius: 18px;
+    background: rgba(17,24,39,.25);
+}
+
+.board-panel h2 {
+    margin: 8px 0;
+    font-size: 1.8rem;
+    color: #f3f4f6;
+}
+
+.board-panel table,
+.board-panel .tabs {
+    background: rgba(17,24,39,.35);
+    border-radius: 10px;
+    padding: 6px;
+}
+
+@media (max-width:780px) {
+    .home {
+        grid-template-columns: 1fr;
+    }
+
+    .board-panel {
+        min-height: 0;
+    }
+}
+
+/* ==============================================================
+   INTRO AND HOME SCREENS : square corners
+   ============================================================== */
+
+.page-intro *,
+.page-home * {
+    border-radius: 0!important;
+}
+
+/* ==============================================================
+   INTRO SCREEN : see-through boxes
+   ============================================================== */
+
+.page-intro .promises li {
+    border-left: 0;
+    background: rgba(17,24,39,.45);
+}
+
+.page-intro .panel {
+    background: rgba(17,24,39,.4);
+}
+
+.page-intro main {
+    background: rgba(17,24,39,.25);
+}
+
+.page-intro .promises li,
+.page-intro .lead-text,
+.page-intro input {
+    text-shadow: 0 1px 3px #000;
+}
+
+.page-intro input {
+    background: rgba(55,65,81,.7);
+}
+
+.page-intro .lead-text {
+    color: #f3f4f6;
+}
+
+/* ==============================================================
+   HOME SCREEN : games on left, leaderboard on right
+   ============================================================== */
+
+main.home-page {
+    max-width: 1500px;
+}
+
+.cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.cards a {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 122px;
+    padding: 8px 8px 8px 20px;
+}
+
+.cards .thumb {
+    width: 45%;
+    max-width: 170px;
+    aspect-ratio: 8/5;
+    flex: none;
+    overflow: hidden;
+    background: rgba(255,255,255,.12);
+}
+
+.cards .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (min-width:781px) {
+    .home {
+        grid-template-columns: minmax(0,1fr) minmax(0,1.7fr);
+        gap: 5vw;
+    }
+}
+
+/* ==============================================================
+   ALL GAME PAGES : square, see-through boxes
+   ============================================================== */
+
+:is(.page-tictactoe,.page-chess,.page-sudoku,.page-hangman,.page-connect4) :is(.stage,.panel,button,input,select,.board,.sudoku,.taken,.c4 button) {
+    border-radius: 0;
+}
+
+:is(.page-tictactoe,.page-chess,.page-sudoku,.page-hangman,.page-connect4) :is(.stage,.side .panel) {
+    background: rgba(17,24,39,.35);
+}
+
+:is(.page-tictactoe,.page-chess,.page-sudoku,.page-hangman,.page-connect4) :is(.side button,.side select,.side input,.ttt button,.c4 button,.letters button) {
+    background: rgba(55,65,81,.45);
+}
+
+:is(.page-tictactoe,.page-chess,.page-sudoku,.page-hangman,.page-connect4) .side button.primary {
+    background: rgba(37,99,235,.45);
+}
+
+.page-chess .board .light {
+    background: rgba(240,217,181,.85);
+}
+
+.page-chess .board .dark {
+    background: rgba(181,136,99,.85);
+}
+
+.page-sudoku .sudoku {
+    background: transparent;
+}
+
+.page-sudoku .sudoku button {
+    background: rgba(255,255,255,.75);
+}
+
+.page-sudoku .sudoku button.selected {
+    background: rgba(253,230,138,.95);
+}
+
+.side option {
+    background: #1f2937;
+}
+
+.page-tictactoe .ttt button,
+.page-connect4 .c4 button {
+    border: 2px solid rgba(255,255,255,.7);
+}
+
+:is(.page-tictactoe,.page-chess,.page-sudoku,.page-hangman,.page-connect4) .side :is(label,button) {
+    text-shadow: 0 1px 3px #000;
+}
+
+:is(.page-tictactoe,.page-chess,.page-sudoku,.page-hangman,.page-connect4) .side :is(button,select,input) {
+    border-color: rgba(255,255,255,.45);
+}

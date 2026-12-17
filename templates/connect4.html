@@ -1,0 +1,41 @@
+{# ==========================================================
+   CONNECT FOUR PAGE
+   ========================================================== #}
+{% extends "base.html" %}
+{% from "macros.html" import new_game %}
+
+{% block page %}page-connect4{% endblock %}
+{% block size %}wide{% endblock %}
+
+{% block body %}
+    <div class="play">
+
+        <!-- Game area -->
+        <section class="stage">
+            <h2>Connect Four</h2>
+            <p class="status">{{ status }}</p>
+
+            <!-- 7 columns x 6 rows. Clicking any square drops a piece into its column. -->
+            <form method="post" class="c4">
+                {% for c in g.board %}
+                    <button name="col" value="{{ loop.index0 % columns }}"
+                            class="{{ c|lower }}{% if loop.index0 in win_cells %} win{% endif %}"
+                            aria-label="column {{ loop.index0 % columns + 1 }}">{{ "●" if c != " " else "" }}</button>
+                {% endfor %}
+            </form>
+
+            <!-- Makes the computer play its turn -->
+            {% if thinking %}
+                <form method="post" data-auto="800">
+                    <input type="hidden" name="cpu" value="1">
+                </form>
+            {% endif %}
+        </section>
+
+        <!-- Controls -->
+        <aside class="side">
+            {{ new_game(g) }}
+        </aside>
+
+    </div>
+{% endblock %}

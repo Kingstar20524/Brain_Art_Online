@@ -1,0 +1,35 @@
+{# ==========================================================
+   INTRO SCREEN : welcome text and player names
+   ========================================================== #}
+{% extends "base.html" %}
+
+{% block page %}page-intro{% endblock %}
+{% block size %}wide{% endblock %}
+
+{% block body %}
+
+    <!-- Welcome text -->
+    <h2 class="headline">Ready for your next move?</h2>
+    <p class="lead-text">Here is what you can expect from us.</p>
+
+    <!-- Four feature boxes -->
+    <ul class="promises">
+        <li><b>A real challenge</b>Take on the computer and pick how tough it gets.</li>
+        <li><b>Time with friends</b>One screen, two players, pass and play.</li>
+        <li><b>Bragging rights</b>Every win counts towards your place on the leaderboard.</li>
+        <li><b>Instant fun</b>No sign-up and no password. Type your name and play.</li>
+    </ul>
+
+    <!-- Player names and mode buttons -->
+    <form method="post" class="panel" data-plain>
+        <p>
+            <input name="name" placeholder="Player 1" required maxlength="20"
+                   value="{{ session.name or '' }}">
+            <input name="friend" placeholder="Player 2" maxlength="20"
+                   value="{{ session.friend or '' }}">
+        </p>
+        <button name="mode" value="cpu" class="primary big">Play vs CPU</button>
+        <button name="mode" value="2p" class="friend big">Play with a friend</button>
+    </form>
+
+{% endblock %}

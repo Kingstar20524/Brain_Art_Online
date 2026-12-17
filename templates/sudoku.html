@@ -1,0 +1,77 @@
+{# ==========================================================
+   SUDOKU PAGE
+   ========================================================== #}
+{% extends "base.html" %}
+{% from "macros.html" import new_game %}
+
+{% block page %}page-sudoku{% endblock %}
+{% block size %}wide{% endblock %}
+
+{% block body %}
+    <div class="play">
+
+        <!-- Game area -->
+        <section class="stage">
+            <h2>Sudoku</h2>
+
+            <!-- Score, turn or result -->
+            <p class="status">
+                {% if g.mode == "2p" %}
+                    {{ g.players[0] }}: {{ g.points[0] }} | {{ g.players[1] }}: {{ g.points[1] }}<br>
+                    {% if done %}
+                        {% if g.points[0] == g.points[1] %}
+                            Draw!
+                        {% else %}
+                            {{ g.players[0 if g.points[0] > g.points[1] else 1] }} wins!
+                        {% endif %}
+                    {% else %}
+                        {{ g.players[g.turn] }}'s turn
+                    {% endif %}
+                {% else %}
+                    {% if done %}
+                        Puzzle complete!
+                    {% else %}
+                        Mistakes and hints: {{ g.mistakes }}
+                    {% endif %}
+                {% endif %}
+            </p>
+            <p class="note">{{ g.message }}</p>
+
+            <!-- 9 x 9 grid -->
+            <form method="post" id="grid">
+                <div class="sudoku">
+                    {% for n in g.grid %}
+                        {% set r = loop.index0 // 9 %}
+                        {% set c = loop.index0 % 9 %}
+                        <button name="cell" value="{{ loop.index0 }}"
+                                class="{% if g.puzzle[loop.index0] %}given{% endif %}
+                                       {% if g.selected == loop.index0 %}selected{% endif %}
+                                       {% if c in (2,5) %}thick-r{% endif %}
+                                       {% if r in (2,5) %}thick-b{% endif %}"
+                                aria-label="row {{ r+1 }} column {{ c+1 }}">{{ n or "" }}</button>
+                    {% endfor %}
+                </div>
+            </form>
+        </section>
+
+        <!-- Controls -->
+        <aside class="side">
+            {{ new_game(g) }}
+
+            <!-- Number keypad -->
+            <div class="panel keypad">
+                {% for n in range(1,10) %}
+                    <button form="grid" name="number" value="{{ n }}">{{ n }}</button>
+                {% endfor %}
+
+                {% if g.mode == "cpu" %}
+                    <div class="helpers">
+                        <button form="grid" name="action" value="hint">Hint</button>
+                        <button form="grid" name="action" value="solve">Solve</button>
+                    </div>
+                {% endif %}
+            </div>
+        </aside>
+
+    </div>
+{% endblock %}

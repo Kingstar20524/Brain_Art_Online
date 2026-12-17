@@ -1,0 +1,82 @@
+{# ==========================================================
+   HOME SCREEN : game buttons and leaderboard
+   ========================================================== #}
+{% extends "base.html" %}
+
+{% block page %}page-home{% endblock %}
+{% block size %}home-page{% endblock %}
+
+{% block body %}
+
+    <!-- Who is playing -->
+    <p class="status">
+        {{ session.name }}{% if session.mode == "2p" %} vs {{ session.friend }}{% else %} vs Computer{% endif %}
+        <small><a href="/">change</a></small>
+    </p>
+
+    <div class="home">
+
+        <!-- Left side: game buttons -->
+        <div class="cards">
+            <a href="/tictactoe" class="card-tictactoe">
+                <b>Tic-tac-toe</b>
+                <span class="thumb"><img src="/static/thumbs/tictactoe.jpeg" alt=""></span>
+            </a>
+            <a href="/chess" class="card-chess">
+                <b>Chess</b>
+                <span class="thumb"><img src="/static/thumbs/chess.jpeg" alt=""></span>
+            </a>
+            <a href="/sudoku" class="card-sudoku">
+                <b>Sudoku</b>
+                <span class="thumb"><img src="/static/thumbs/sudoku.jpeg" alt=""></span>
+            </a>
+            <a href="/hangman" class="card-hangman">
+                <b>Hangman</b>
+                <span class="thumb"><img src="/static/thumbs/hangman.jpeg" alt=""></span>
+            </a>
+            <a href="/connect4" class="card-connect4">
+                <b>Connect Four</b>
+                <span class="thumb"><img src="/static/thumbs/connect4.jpeg" alt=""></span>
+            </a>
+        </div>
+
+        <!-- Right side: leaderboard -->
+        <section class="panel board-panel">
+            <h2>Leaderboard</h2>
+
+            <p class="tabs">
+                <a href="/home" {% if not game %}class="on"{% endif %}>All</a>
+                {% for n in names %}
+                    <a href="/home?game={{ n }}" {% if game == n %}class="on"{% endif %}>{{ n }}</a>
+                {% endfor %}
+            </p>
+
+            <table>
+                <tr>
+                    <th>#</th>
+                    <th>Player</th>
+                    <th>W</th>
+                    <th>L</th>
+                    <th>D</th>
+                    <th>Pts</th>
+                </tr>
+                {% for r in rows %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        {% for v in r %}
+                            <td>{{ v }}</td>
+                        {% endfor %}
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6">No finished games yet</td>
+                    </tr>
+                {% endfor %}
+            </table>
+
+            <p class="note">Win = 3 points, draw = 1.</p>
+        </section>
+
+    </div>
+
+{% endblock %}

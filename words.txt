@@ -1,0 +1,51 @@
+# One per line: word,hint   (letters only, 3 to 15 long). Add your own below.
+sonic,movie
+titanic,movie
+avatar,movie
+frozen,movie
+inception,movie
+gladiator,movie
+jaws,movie
+coco,movie
+elephant,animal
+giraffe,animal
+penguin,animal
+dolphin,animal
+kangaroo,animal
+cheetah,animal
+octopus,animal
+mango,fruit
+banana,fruit
+pineapple,fruit
+papaya,fruit
+guava,fruit
+watermelon,fruit
+india,country
+japan,country
+brazil,country
+canada,country
+egypt,country
+nepal,country
+cricket,sport
+football,sport
+badminton,sport
+hockey,sport
+kabaddi,sport
+tennis,sport
+python,programming
+compiler,programming
+variable,programming
+function,programming
+recursion,programming
+pointer,programming
+algorithm,programming
+keyboard,computer part
+processor,computer part
+monitor,computer part
+motherboard,computer part
+database,computing
+network,computing
+protocol,computing
+mercury,planet
+jupiter,planet
+saturn,planet

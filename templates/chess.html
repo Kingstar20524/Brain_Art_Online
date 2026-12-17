@@ -1,0 +1,67 @@
+{# ==========================================================
+   CHESS PAGE
+   ========================================================== #}
+{% extends "base.html" %}
+{% from "macros.html" import new_game %}
+
+{% block page %}page-chess{% endblock %}
+{% block size %}wide{% endblock %}
+
+{# Player name with the pieces that player has captured #}
+{% macro tray(side) %}
+    <div class="tray">
+        <b>{{ side.name }}</b>
+        <small>({{ side.colour }})</small>
+        <span class="taken {{ side.victims }}" aria-label="pieces taken">{{ side.pieces|join }}</span>
+        {% if side.lead > 0 %}
+            <span class="lead">+{{ side.lead }}</span>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{% block body %}
+    <div class="play">
+
+        <!-- Game area -->
+        <section class="stage">
+            <h2>Chess</h2>
+
+            <!-- Opponent (top) -->
+            {{ tray(top) }}
+
+            <!-- 8 x 8 board -->
+            <form method="post" class="board">
+                {% for sq, css, symbol, name in cells %}
+                    <button name="square" value="{{ sq }}" class="{{ css }}"
+                            aria-label="{{ name }}">{{ symbol }}</button>
+                {% endfor %}
+            </form>
+
+            <!-- You (bottom) -->
+            {{ tray(low) }}
+
+            <!-- Makes the computer play its turn -->
+            {% if thinking %}
+                <form method="post" data-auto="900">
+                    <input type="hidden" name="cpu" value="1">
+                </form>
+            {% endif %}
+
+            <!-- Flips the board in 2-player mode -->
+            {% if g.flip_wait %}
+                <form method="post" data-auto="1200">
+                    <input type="hidden" name="flip" value="1">
+                </form>
+            {% endif %}
+        </section>
+
+        <!-- Controls -->
+        <aside class="side">
+            {{ new_game(g, colours=true) }}
+            <div class="panel">
+                <p class="status">{{ status }}</p>
+            </div>
+        </aside>
+
+    </div>
+{% endblock %}

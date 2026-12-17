@@ -1,0 +1,41 @@
+{# ==========================================================
+   LEADERBOARD PAGE (not used now: the home screen shows the leaderboard)
+   ========================================================== #}
+{% extends "base.html" %}
+
+{% block body %}
+    <h2>Leaderboard</h2>
+
+    <p>
+        <a href="/leaderboard">All</a>
+        {% for n in names %}
+            | <a href="/leaderboard?game={{ n }}">{{ n }}</a>
+        {% endfor %}
+    </p>
+    <p class="status">{{ game or "All games" }}</p>
+
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Player</th>
+            <th>Won</th>
+            <th>Lost</th>
+            <th>Draw</th>
+            <th>Points</th>
+        </tr>
+        {% for r in rows %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                {% for v in r %}
+                    <td>{{ v }}</td>
+                {% endfor %}
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">No finished games yet</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <p class="note">Win = 3 points, draw = 1.</p>
+{% endblock %}

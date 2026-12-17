@@ -1,0 +1,30 @@
+{# ==========================================================
+   BASE LAYOUT : the frame shared by every page
+   ========================================================== -#}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brain Art Online</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+    <style>:root{ {{ bg_vars|safe }} }</style>
+</head>
+
+<body class="{% block page %}{% endblock %}">
+
+    <!-- Site title -->
+    <header>
+        <h1><a href="{{ url_for('home') }}">Brain Art Online</a></h1>
+    </header>
+
+    <!-- Each page puts its own content here -->
+    <main class="{% block size %}{% endblock %}">
+        {% block body %}{% endblock %}
+    </main>
+
+</body>
+
+</html>

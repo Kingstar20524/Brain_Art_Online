@@ -1,0 +1,78 @@
+{# ==========================================================
+   HANGMAN PAGE
+   ========================================================== #}
+{% extends "base.html" %}
+
+{% block page %}page-hangman{% endblock %}
+{% block size %}wide{% endblock %}
+
+{% block body %}
+    <div class="play">
+
+        <!-- Game area -->
+        <section class="stage">
+            <h2>Hangman</h2>
+
+            {% if g %}
+                <p class="hint">Hint: <b>{{ g.hint }}</b></p>
+
+                <!-- Drawing: one more part for every wrong guess -->
+                <svg class="gallows" viewBox="0 0 200 220" width="200" height="220"
+                     role="img" aria-label="{{ wrong }} wrong guesses">
+                    <path d="M20 205H130M50 205V15H135V40"/>
+                    {% if wrong > 0 %}<circle cx="135" cy="60" r="20"/>{% endif %}
+                    {% if wrong > 1 %}<path d="M135 80V140"/>{% endif %}
+                    {% if wrong > 2 %}<path d="M135 95L108 118"/>{% endif %}
+                    {% if wrong > 3 %}<path d="M135 95L162 118"/>{% endif %}
+                    {% if wrong > 4 %}<path d="M135 140L112 180"/>{% endif %}
+                    {% if wrong > 5 %}<path d="M135 140L158 180"/>{% endif %}
+                </svg>
+
+                <!-- Secret word -->
+                <p class="word">
+                    {% for ch in g.word %}
+                        <span>{{ ch if ch in g.guessed or over else "" }}</span>
+                    {% endfor %}
+                </p>
+
+                <!-- Result or lives left -->
+                <p class="status">
+                    {% if won %}
+                        {{ g.players[0] }} wins!
+                    {% elif over %}
+                        Out of lives. {% if g.mode == "2p" %}{{ g.players[1] }} wins!{% endif %}
+                    {% else %}
+                        {{ g.players[0] }} guesses. Lives left: {{ left }}
+                    {% endif %}
+                </p>
+
+                <!-- Letter buttons -->
+                <form method="post" class="letters">
+                    {% for ch in "abcdefghijklmnopqrstuvwxyz" %}
+                        <button name="letter" value="{{ ch }}"
+                                {% if ch in g.guessed or over %}disabled{% endif %}>{{ ch }}</button>
+                    {% endfor %}
+                </form>
+            {% endif %}
+        </section>
+
+        <!-- Controls -->
+        <aside class="side">
+            {% if session.mode == "2p" %}
+                <form method="post" class="panel">
+                    <p><b>{{ session.name }}</b> looks away while <b>{{ session.friend }}</b> types a word.</p>
+                    <input type="password" name="word" placeholder="Secret word"
+                           required minlength="3" maxlength="15">
+                    <input name="hint" placeholder="Hint, e.g. movie" maxlength="30">
+                    <button name="new" value="1" class="primary">New game</button>
+                    <p class="note">{{ error }}</p>
+                </form>
+            {% else %}
+                <form method="post" class="panel">
+                    <button name="new" value="1" class="primary">New word</button>
+                </form>
+            {% endif %}
+        </aside>
+
+    </div>
+{% endblock %}
