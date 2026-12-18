@@ -1,6 +1,4 @@
-# ==============================================================
 #  TIC-TAC-TOE : rules and computer player
-# ==============================================================
 """Tic-tac-toe rules and AI (minimax with alpha-beta pruning)."""
 
 import random

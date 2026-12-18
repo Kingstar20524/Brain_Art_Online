@@ -1,6 +1,4 @@
-# ==============================================================
 #  CHESS : captured pieces and score
-# ==============================================================
 """Which pieces each side has taken, and who is ahead on material."""
 
 import chess

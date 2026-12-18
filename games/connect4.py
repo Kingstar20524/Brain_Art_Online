@@ -1,6 +1,4 @@
-# ==============================================================
 #  CONNECT FOUR : rules and computer player
-# ==============================================================
 """Connect Four rules and AI (negamax with alpha-beta pruning).
 
 The board is a flat list of 42 cells.  Row 0 is the TOP row and column 0 is
@@ -10,9 +8,7 @@ the LEFT column, so the cell at (row, col) is board[row * 7 + col].
 
 import random
 
-# --------------------------------------------------------------
 #  CONSTANTS
-# --------------------------------------------------------------
 ROWS = 6
 COLS = 7
 EMPTY = " "
@@ -22,9 +18,7 @@ COLUMN_ORDER = [3, 2, 4, 1, 5, 0, 6]  # centre first: pruning works better
 DEPTH = {"easy": 2, "hard": 6}  # how many moves the computer looks ahead
 
 
-# --------------------------------------------------------------
 #  LINES OF FOUR (worked out once, when the file is loaded)
-# --------------------------------------------------------------
 def _all_lines():
     """Every group of four cells in a straight line (69 groups)."""
     lines = []
@@ -50,9 +44,7 @@ LINES_THROUGH = [
 ]
 
 
-# --------------------------------------------------------------
 #  BOARD HELPERS
-# --------------------------------------------------------------
 def new_board():
     return [EMPTY] * (ROWS * COLS)
 
@@ -81,9 +73,7 @@ def undo(board, col):
             return
 
 
-# --------------------------------------------------------------
 #  WINNING
-# --------------------------------------------------------------
 def wins_at(board, cell):
     """True if the piece on this cell is part of four in a row."""
     piece = board[cell]
@@ -107,9 +97,7 @@ def winner(board):
     return None if legal_columns(board) else "draw"
 
 
-# --------------------------------------------------------------
 #  COMPUTER PLAYER
-# --------------------------------------------------------------
 def evaluate(board, piece):
     """Score a position for `piece`. Higher is better for `piece`.
 

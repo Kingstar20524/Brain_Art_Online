@@ -1,6 +1,4 @@
-# ==============================================================
 #  SUDOKU : generator and solver
-# ==============================================================
 """Sudoku generator and solver using backtracking. A grid is a list of 81 ints (0 = empty)."""
 
 import random
