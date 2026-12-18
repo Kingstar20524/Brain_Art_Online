@@ -1,6 +1,4 @@
-# ==============================================================
 #  TESTS : automatic checks for every game
-# ==============================================================
 import random
 import unittest
 import chess
@@ -50,9 +48,7 @@ class GameTests(unittest.TestCase):
         self.assertIsNone(hangman.clean("a1"))
         self.assertTrue(hangman.solved("code", set("code")))
 
-    # ----------------------------------------------------------
     #  CONNECT FOUR
-    # ----------------------------------------------------------
     def test_connect4_pieces_fall_to_the_bottom(self):
         board = connect4.new_board()
         self.assertEqual(connect4.drop(board, 3, "X"), 5 * 7 + 3)  # bottom row

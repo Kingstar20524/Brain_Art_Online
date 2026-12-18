@@ -1,6 +1,4 @@
-# ==============================================================
 #  HANGMAN : words and rules
-# ==============================================================
 """Hangman rules. The words and their hints come from words.txt."""
 
 import random

@@ -1,6 +1,4 @@
-# ==============================================================
 #  CHESS : computer player
-# ==============================================================
 """Chess AI: negamax (a compact form of minimax) with alpha-beta pruning.
 The python-chess library handles the rules; the thinking is done here."""
 
